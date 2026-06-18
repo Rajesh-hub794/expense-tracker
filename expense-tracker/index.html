@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expense Tracker Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="logo">
+            <i class="fas fa-wallet"></i>
+
+            <div>
+                <h1>Expense Tracker</h1>
+                <p>Track your expenses, save smarter.</p>
+            </div>
+        </div>
+
+        <div class="header-actions">
+
+            <button id="darkModeBtn" class="action-btn">
+                <i class="fas fa-sun"></i>
+                <span id="themeText">
+                    Switch to Light
+                </span>
+            </button>
+
+            <button id="downloadBtn" class="download-btn">
+                <i class="fas fa-download"></i>
+                Download CSV
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- DASHBOARD -->
+    <div class="dashboard">
+
+        <!-- LEFT PANEL -->
+        <div class="left-panel">
+
+            <!-- ADD EXPENSE -->
+            <div class="card">
+
+                <h2>
+                    <i class="fas fa-plus-circle"></i>
+                    Add New Expense
+                </h2>
+
+                <form id="expense-form">
+
+                    <div class="input-group">
+                        <label>Description</label>
+
+                        <input
+                            type="text"
+                            id="desc"
+                            placeholder="Enter description"
+                            required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Amount (₹)</label>
+
+                        <input
+                            type="number"
+                            id="amount"
+                            placeholder="Enter amount"
+                            required>
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>Category</label>
+
+                        <select id="category">
+
+                            <option>Food</option>
+                            <option>Travel</option>
+                            <option>Shopping</option>
+                            <option>Bills</option>
+                            <option>Entertainment</option>
+                            <option>Other</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>Date</label>
+
+                        <input
+                            type="date"
+                            id="date"
+                            required>
+
+                    </div>
+
+                    <button type="submit" class="add-btn">
+
+                        <i class="fas fa-plus"></i>
+                        Add Expense
+
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- QUICK ACTIONS -->
+            <div class="card">
+
+                <h2>
+                    <i class="fas fa-bolt"></i>
+                    Quick Actions
+                </h2>
+
+                <div class="quick-actions">
+
+                    <button id="toggleThemeBtn">
+
+                        <i class="fas fa-sun"></i>
+
+                        <span id="themeText2">
+                            Switch to Light
+                        </span>
+
+                    </button>
+
+                    <button id="downloadBtn2">
+
+                        <i class="fas fa-download"></i>
+                        Download CSV
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- MONTHLY SUMMARY -->
+            <div class="card">
+
+                <h2>
+                    <i class="fas fa-chart-line"></i>
+                    Monthly Summary
+                </h2>
+
+                <div id="monthlySummary">
+                    ₹0.00
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="right-panel">
+
+            <!-- STATS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <i class="fas fa-wallet"></i>
+
+                    <h3>Total Expenses</h3>
+
+                    <p id="total">
+                        ₹0.00
+                    </p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <i class="fas fa-calendar"></i>
+
+                    <h3>This Month</h3>
+
+                    <p id="monthTotal">
+                        ₹0.00
+                    </p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <i class="fas fa-list"></i>
+
+                    <h3>Transactions</h3>
+
+                    <p id="transactionCount">
+                        0
+                    </p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <i class="fas fa-chart-pie"></i>
+
+                    <h3>Top Category</h3>
+
+                    <p id="topCategory">
+                        -
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- CHART -->
+            <div class="card chart-card">
+
+                <div class="card-header">
+
+                    <h2>
+                        Expenses by Category
+                    </h2>
+
+                </div>
+
+                <div id="emptyChartMessage">
+
+                    <i class="fas fa-chart-pie"></i>
+
+                    <h3>No Expenses Yet</h3>
+
+                    <p>
+                        Add your first expense to view analytics.
+                    </p>
+
+                </div>
+
+                <canvas id="expenseChart"></canvas>
+
+            </div>
+
+            <!-- TABLE -->
+            <div class="card">
+
+                <div class="table-header">
+
+                    <h2>
+                        All Expenses
+                    </h2>
+
+                    <div class="table-controls">
+
+                        <input
+                            type="text"
+                            id="search"
+                            placeholder="Search expenses...">
+
+                        <select id="filterCategory">
+
+                            <option value="all">
+                                All Categories
+                            </option>
+
+                            <option value="Food">
+                                Food
+                            </option>
+
+                            <option value="Travel">
+                                Travel
+                            </option>
+
+                            <option value="Shopping">
+                                Shopping
+                            </option>
+
+                            <option value="Bills">
+                                Bills
+                            </option>
+
+                            <option value="Entertainment">
+                                Entertainment
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>#</th>
+                                <th>Description</th>
+                                <th>Category</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="expense-list">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer class="footer">
+    Developed by Sonu • Expense Tracker Dashboard
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
